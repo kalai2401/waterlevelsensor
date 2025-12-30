@@ -1,0 +1,19 @@
+const int sensorPin=A0;
+int LED=13;
+void setup(){
+  Serial.begin (9600);
+  pinMode(sensorPin,INPUT);
+  pinMode(LED,OUTPUT);
+}
+void loop(){
+  int levelValue=analogRead(sensorPin);
+  int sensorPin=map(levelValue,0,1023,0,100);
+  Serial.print("Water level sensor is: ");
+  Serial.println(levelValue);
+  if(levelValue <=450){
+    digitalWrite(LED,LOW);
+}else{
+  digitalWrite(LED,HIGH);
+}
+delay(2000);
+}
